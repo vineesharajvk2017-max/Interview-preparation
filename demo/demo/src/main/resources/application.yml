@@ -1,0 +1,160 @@
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health
+  health:
+    probes:
+      enabled: true
+    enabled: true
+
+server:
+  servlet:
+    context-path: /demo
+  port: 8080
+
+spring:
+  datasource:
+    driverClassName: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/demo
+    username: postgres
+    password: root
+
+
+  security:
+    jwt:
+      secret: IwXWuCZRv/a7SXuV/GIZvO/zELE00N5jYoXXoF3Y4ZPl+A62V4nwthL13vCzQiJ17DzWYkroiAonYbRX9fHHwA==
+
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+  liquibase:
+    enabled: 'false'
+    drop-first: 'false'
+    change-log: classpath:/db/changelog/changelog-master.xml
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      org:
+        hibernate:
+          envers:
+            do_not_audit_optimistic_locking_field: false
+      hibernate:
+        ejb:
+          metamodel:
+            generation: enabled
+
+  servlet:
+    multipart:
+      max-file-size: 3GB
+      max-request-size: 50MB
+
+aws:
+  # role-arn: arn:aws:iam::095566081345:role/aws-reserved/sso.amazonaws.com/ap-south-1/AWSReservedSSO_AdministratorAccess_c2c5f1d9300d9ee3
+  region: ap-south-1
+  role-arn: test
+  s3:
+    bucket: hma-service-dev
+
+service:
+  file:
+    tenant:
+      id: kl
+    url: https://dev.api.ksmart.live/file-management-services
+  mdms:
+    tenant:
+      id: kl
+    url: https://dev.api.ksmart.live/egov-mdms-service
+  tcms:
+    url: https://dev.api.ksmart.live/tc-services
+  bpm:
+    url: https://dev.api.ksmart.live/bp-services
+  idgen:
+    url: https://dev.api.ksmart.live/idgen-services
+  pdf:
+    url: https://dev.api.ksmart.live/pdf-service/v2
+  dmds:
+    url: https://dev.api.ksmart.live/dmdm-services
+  user:
+    url: https://dev.api.ksmart.live/user-service
+  sms:
+    url: https://dev.api.ksmart.live/sms-service
+  otp:
+    url: https://dev.api.ksmart.live/otp-service
+  fin:
+    url: https://dev.api.ksmart.live/fin-pg-services
+  employee:
+    url: https://dev.api.ksmart.live/employee-services
+  hrms:
+    url: https://dev.api.ksmart.live/hrms-services
+  aadhaar:
+    url: https://dev.api.ksmart.live/aadhaar-services
+  ptx:
+    url: https://dev.api.ksmart.live/property-services
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        loggerLevel: basic
+
+app-config:
+  moduleCode: PT
+  source: 1
+  serviceCode:
+    ownershipChangeRequest: PTBSOC
+    taxExemption: PTBSTE
+    intimationOfDemolition: PTBSID
+    reportBuilding: PTBSRB
+    manageBuilding: PTBSMB
+    newTaxAssessment: PTASNA
+    buildingChangeRequest: PTBSAU
+    residenceCertificate: PTCERC
+    taxExemptionRevoke: PTBSER
+    vacancyRemissionRevoke: PTBSRV
+    vacancyRemission: PTBSVR
+    taxExemptionRevokeByEmployee: PTEORV
+    vacancyRemissionRevokeByEmployee: PTEOID
+    intimationOfDemolitionByEmployee: PTEOER
+    taxReceiptEntry: PTTPRE
+    taxPayment: PTTPPT
+    manageBuildingByEmployee: PTELBE
+    newTaxAssessmentByEmployee: PTESNE
+    ownershipChangeRequestByEmployee: PTTOCE
+    taxRecovery : PTEOTR
+  subModuleCode:
+    ownershipChangeRequest: PTBS
+    taxExemption: PTBS
+    intimationOfDemolition: PTBS
+    reportBuilding: PTBS
+    manageBuilding: PTBS
+    newTaxAssessment: PTAS
+    buildingChangeRequest: PTBS
+    residenceCertificate: PTCE
+    taxExemptionRevoke: PTBS
+    vacancyRemissionRevoke: PTBS
+    vacancyRemission: PTBS
+    taxExemptionRevokeByEmployee: PTEO
+    vacancyRemissionRevokeByEmployee: PTEO
+    intimationOfDemolitionByEmployee: PTEO
+    taxReceiptEntry: PTTP
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        type:
+          descriptor:
+            sql:
+              BasicBinder: TRACE
+
+app:
+  otp:
+    generate: false
+    validate: false
